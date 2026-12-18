@@ -1,0 +1,105 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 600" font-family="Arial, Helvetica, sans-serif">
+  <defs>
+    <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#333"/>
+    </marker>
+  </defs>
+  <rect width="960" height="600" fill="#ffffff"/>
+  <text x="480" y="30" text-anchor="middle" font-size="20" font-weight="bold" fill="#111">Diagram Blok Simulator Cache Memory</text>
+  <text x="480" y="52" text-anchor="middle" font-size="13" fill="#555">Alur data dan kendali (baca saja, satu level cache, alamat 32 bit)</text>
+
+  <!-- 1 Workload -->
+  <rect x="30" y="90" width="170" height="110" rx="8" fill="#e3f2fd" stroke="#1565c0" stroke-width="2"/>
+  <text x="115" y="115" text-anchor="middle" font-size="14" font-weight="bold" fill="#0d47a1">1. Generator Workload</text>
+  <text x="115" y="138" text-anchor="middle" font-size="12" fill="#222">W1 sekuensial</text>
+  <text x="115" y="156" text-anchor="middle" font-size="12" fill="#222">W2 acak (seed tetap)</text>
+  <text x="115" y="174" text-anchor="middle" font-size="12" fill="#222">W3 perkalian matriks</text>
+
+  <!-- 2 Pemecah alamat -->
+  <rect x="270" y="90" width="190" height="110" rx="8" fill="#e3f2fd" stroke="#1565c0" stroke-width="2"/>
+  <text x="365" y="115" text-anchor="middle" font-size="14" font-weight="bold" fill="#0d47a1">2. Pemecah Alamat</text>
+  <text x="365" y="140" text-anchor="middle" font-size="12" fill="#222">alamat byte →</text>
+  <text x="365" y="160" text-anchor="middle" font-size="12" fill="#222">tag | index | offset</text>
+  <text x="365" y="180" text-anchor="middle" font-size="11" fill="#555">blok = alamat / ukuran blok</text>
+
+  <!-- 3 Cache -->
+  <rect x="530" y="80" width="200" height="130" rx="8" fill="#fff3e0" stroke="#e65100" stroke-width="2"/>
+  <text x="630" y="105" text-anchor="middle" font-size="14" font-weight="bold" fill="#bf360c">3. Struktur Cache</text>
+  <text x="630" y="127" text-anchor="middle" font-size="12" fill="#222">num_sets × ways</text>
+  <text x="630" y="146" text-anchor="middle" font-size="12" fill="#222">cari tag pada set[index]</text>
+  <text x="630" y="165" text-anchor="middle" font-size="12" fill="#222">urutan LRU → MRU</text>
+  <text x="630" y="190" text-anchor="middle" font-size="11" fill="#555">ways=1: baseline A</text>
+
+  <!-- 4 Keputusan -->
+  <polygon points="830,95 920,145 830,195 740,145" fill="#fffde7" stroke="#f9a825" stroke-width="2"/>
+  <text x="830" y="150" text-anchor="middle" font-size="14" font-weight="bold" fill="#333">Hit?</text>
+
+  <!-- Hit -->
+  <rect x="740" y="250" width="180" height="70" rx="8" fill="#e8f5e9" stroke="#2e7d32" stroke-width="2"/>
+  <text x="830" y="275" text-anchor="middle" font-size="13" font-weight="bold" fill="#1b5e20">HIT</text>
+  <text x="830" y="296" text-anchor="middle" font-size="12" fill="#222">jadikan blok MRU</text>
+  <text x="830" y="312" text-anchor="middle" font-size="11" fill="#555">hit_time = 1 siklus</text>
+
+  <!-- Miss -->
+  <rect x="440" y="250" width="250" height="100" rx="8" fill="#ffebee" stroke="#c62828" stroke-width="2"/>
+  <text x="565" y="275" text-anchor="middle" font-size="13" font-weight="bold" fill="#b71c1c">MISS</text>
+  <text x="565" y="296" text-anchor="middle" font-size="12" fill="#222">ambil blok dari memori utama</text>
+  <text x="565" y="314" text-anchor="middle" font-size="12" fill="#222">isi cache; jika set penuh, gusur LRU</text>
+  <text x="565" y="335" text-anchor="middle" font-size="11" fill="#555">miss_penalty = 100 siklus (asumsi)</text>
+
+  <!-- 5 Memori utama -->
+  <rect x="170" y="255" width="200" height="90" rx="8" fill="#f3e5f5" stroke="#6a1b9a" stroke-width="2"/>
+  <text x="270" y="282" text-anchor="middle" font-size="14" font-weight="bold" fill="#4a148c">5. Memori Utama</text>
+  <text x="270" y="304" text-anchor="middle" font-size="12" fill="#222">ruang alamat 32 bit</text>
+  <text x="270" y="322" text-anchor="middle" font-size="12" fill="#222">sumber blok saat miss</text>
+
+  <!-- Prefetch -->
+  <rect x="440" y="385" width="250" height="70" rx="8" fill="#e0f7fa" stroke="#00838f" stroke-width="2" stroke-dasharray="6 4"/>
+  <text x="565" y="410" text-anchor="middle" font-size="13" font-weight="bold" fill="#006064">Prefetch (desain C, kontribusi)</text>
+  <text x="565" y="431" text-anchor="middle" font-size="12" fill="#222">saat miss, ikut masukkan blok berikutnya</text>
+  <text x="565" y="446" text-anchor="middle" font-size="11" fill="#555">tidak dihitung sebagai akses</text>
+
+  <!-- 6 Metrik -->
+  <rect x="270" y="490" width="420" height="90" rx="8" fill="#e8eaf6" stroke="#283593" stroke-width="2"/>
+  <text x="480" y="515" text-anchor="middle" font-size="14" font-weight="bold" fill="#1a237e">6. Penghitung Metrik → results/hasil.csv</text>
+  <text x="480" y="538" text-anchor="middle" font-size="12" fill="#222">hit rate, miss rate</text>
+  <text x="480" y="556" text-anchor="middle" font-size="12" fill="#222">AMAT = hit_time + miss_rate × miss_penalty</text>
+  <text x="480" y="572" text-anchor="middle" font-size="11" fill="#555">biaya relatif: komparator tag, bit metadata</text>
+
+  <!-- Panah -->
+  <line x1="200" y1="145" x2="268" y2="145" stroke="#333" stroke-width="2" marker-end="url(#ar)"/>
+  <text x="234" y="137" text-anchor="middle" font-size="11" fill="#333">alamat</text>
+  <line x1="460" y1="145" x2="528" y2="145" stroke="#333" stroke-width="2" marker-end="url(#ar)"/>
+  <text x="494" y="137" text-anchor="middle" font-size="11" fill="#333">tag, idx</text>
+  <line x1="730" y1="145" x2="738" y2="145" stroke="#333" stroke-width="2" marker-end="url(#ar)"/>
+
+  <!-- Hit: ya -->
+  <line x1="830" y1="195" x2="830" y2="248" stroke="#2e7d32" stroke-width="2" marker-end="url(#ar)"/>
+  <text x="845" y="226" font-size="12" fill="#2e7d32" font-weight="bold">ya</text>
+
+  <!-- Miss: tidak -->
+  <path d="M 785 170 L 785 225 L 600 225 L 600 248" fill="none" stroke="#c62828" stroke-width="2" marker-end="url(#ar)"/>
+  <text x="700" y="243" font-size="12" fill="#c62828" font-weight="bold">tidak</text>
+
+  <!-- Miss ke memori utama (dua arah) -->
+  <line x1="440" y1="300" x2="372" y2="300" stroke="#6a1b9a" stroke-width="2" marker-end="url(#ar)"/>
+  <text x="406" y="292" text-anchor="middle" font-size="11" fill="#6a1b9a">minta blok</text>
+  <path d="M 270 345 L 270 372 L 480 372 L 480 352" fill="none" stroke="#6a1b9a" stroke-width="2" marker-end="url(#ar)"/>
+  <text x="375" y="366" text-anchor="middle" font-size="11" fill="#6a1b9a">blok data</text>
+
+  <!-- Miss ke prefetch -->
+  <line x1="565" y1="350" x2="565" y2="383" stroke="#00838f" stroke-width="2" stroke-dasharray="5 3" marker-end="url(#ar)"/>
+
+  <!-- ke metrik -->
+  <path d="M 830 320 L 830 470 L 600 470 L 600 488" fill="none" stroke="#333" stroke-width="2" marker-end="url(#ar)"/>
+  <line x1="565" y1="455" x2="565" y2="488" stroke="#333" stroke-width="2" marker-end="url(#ar)"/>
+  <text x="712" y="463" font-size="11" fill="#333">hasil tiap akses</text>
+
+  <!-- Legenda desain -->
+  <rect x="30" y="400" width="205" height="110" rx="8" fill="#fafafa" stroke="#999"/>
+  <text x="132" y="422" text-anchor="middle" font-size="13" font-weight="bold" fill="#111">Tiga desain dibandingkan</text>
+  <text x="42" y="446" font-size="12" fill="#222">A: direct-mapped (baseline)</text>
+  <text x="42" y="466" font-size="12" fill="#222">B: 2-way set associative, LRU</text>
+  <text x="42" y="486" font-size="12" fill="#222">C: B + prefetch (usulan)</text>
+  <text x="42" y="504" font-size="11" fill="#555">kapasitas 1 KB, blok 16 B (tetap)</text>
+</svg>

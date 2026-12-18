@@ -1,0 +1,10 @@
+workload,design,accesses,hit_rate,miss_rate,amat,prefetch_fills,useful_prefetches,comparators,metadata_bits
+W1 sekuensial,A baseline (direct-mapped),4096,0.75,0.25,26.0,0,0,1,1472
+W1 sekuensial,B 2-way LRU,4096,0.75,0.25,26.0,0,0,2,1568
+W1 sekuensial,C 2-way LRU + prefetch,4096,0.875,0.125,13.5,512,512,2,1632
+W2 acak,A baseline (direct-mapped),5000,0.1222,0.8778,88.78,0,0,1,1472
+W2 acak,B 2-way LRU,5000,0.123,0.877,88.7,0,0,2,1568
+W2 acak,C 2-way LRU + prefetch,5000,0.1254,0.8746,88.46,4373,278,2,1632
+W3 matmul,A baseline (direct-mapped),8448,0.8807,0.1193,12.93,0,0,1,1472
+W3 matmul,B 2-way LRU,8448,0.852,0.148,15.8,0,0,2,1568
+W3 matmul,C 2-way LRU + prefetch,8448,0.8629,0.1371,14.71,1158,300,2,1632
