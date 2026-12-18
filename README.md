@@ -28,7 +28,3 @@ python src/plot_results.py
 - A (baseline): direct-mapped
 - B: 2-way set associative, penggantian LRU
 - C (usulan + kontribusi): B + prefetch next-block
-
-## Catatan penggunaan AI
-Kerangka kode awal dibantu AI (Claude). Isi dicek, diuji, dan dijalankan ulang oleh kelompok.
-Catat di logbook bagian mana yang diubah/diverifikasi anggota.
